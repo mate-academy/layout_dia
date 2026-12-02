@@ -3,10 +3,16 @@ html {
   scroll-behavior: smooth;
   overflow-x: clip;
 }
+html:has(:where(:target)) {
+  overflow: hidden;
+}
 
 body {
-  margin: 0;
   overflow-x: clip;
+  margin: 0;
+}
+body:has(:where(:target)) {
+  overflow: hidden;
 }
 
 .menu {
@@ -19,10 +25,11 @@ body {
   box-sizing: border-box;
   padding: 18px 20px 32px;
   pointer-events: none;
+  cursor: default;
+  transform: translateX(100%);
+  opacity: 0;
   visibility: hidden;
   background-color: #2c2c2c;
-  opacity: 0;
-  transform: translateX(100%);
   transition:
     opacity 0.25s ease,
     transform 0.25s ease,
@@ -30,9 +37,9 @@ body {
 }
 .menu:target {
   pointer-events: auto;
-  visibility: visible;
   transform: translateX(0);
   opacity: 1;
+  visibility: visible;
 }
 .menu__top {
   display: flex;
@@ -94,6 +101,18 @@ body {
   font-style: normal;
   src: url('../fonts/Roboto-Regular-webfont.woff') format('woff');
 }
+.top-section {
+  position: relative;
+  width: 100%;
+  background-color: #2c2c2c;
+}
+@media (min-width: 1024px) {
+  .top-section {
+    overflow: hidden;
+    height: 100vh;
+  }
+}
+
 .header {
   position: relative;
   z-index: 10;
@@ -142,9 +161,9 @@ body {
 .header__burger-btn {
   display: flex;
   align-items: center;
-  cursor: pointer;
   padding: 0;
   border: none;
+  cursor: pointer;
   background-color: transparent;
 }
 @media (min-width: 1024px) {
@@ -186,6 +205,9 @@ body {
   letter-spacing: 3px;
   white-space: nowrap;
 }
+.header__nav-link:hover {
+  color: #2060f6;
+}
 .header__link {
   padding-bottom: 8px;
   border-bottom: 2px solid #2060f6;
@@ -201,7 +223,7 @@ body {
 @media (min-width: 1024px) {
   .header {
     padding: 49px 55px 0;
-    background-color: #2c2c2c;
+    background-color: transparent;
   }
 }
 
@@ -222,7 +244,7 @@ body {
 @media (min-width: 1024px) {
   .hero-layout {
     overflow: hidden;
-    min-height: 800px;
+    height: 100%;
   }
 }
 
@@ -240,7 +262,7 @@ body {
 @media (min-width: 1024px) {
   .hero-section__inner {
     overflow: hidden;
-    height: 800px;
+    height: 100%;
   }
 }
 @media (min-width: 1600px) {
@@ -314,8 +336,8 @@ body {
   max-width: 280px;
   height: 50px;
   border: none;
-  cursor: pointer;
   border-radius: 8px;
+  cursor: pointer;
   font-family: 'Poppins', sans-serif;
   font-size: 15px;
   font-weight: 600;
@@ -333,7 +355,7 @@ body {
   .hero {
     width: 44%;
     max-width: 540px;
-    padding: 240px 24px 80px 55px;
+    padding: 120px 24px 64px 55px;
   }
 }
 @media (min-width: 1600px) {
