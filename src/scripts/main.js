@@ -33,3 +33,9 @@ nav.addEventListener('click', (e) => {
     toggleMenu(false);
   }
 });
+
+document.querySelector('.form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  e.target.reset();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
