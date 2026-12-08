@@ -1,0 +1,245 @@
+.hero {
+  &__inner {
+    position: relative;
+
+    overflow: hidden;
+
+    max-width: 1600px;
+    height: 800px;
+    margin: 0 auto;
+    border-radius: 0 0 32px 32px;
+
+    color: $c-white;
+
+    background: $c-dark;
+
+    @include max($desktop-max) {
+      height: 640px;
+    }
+
+    @include max($mobile-max) {
+      height: auto;
+    }
+  }
+
+  &__top {
+    @extend %container;
+
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    height: 120px;
+
+    @include max($mobile-max) {
+      flex-wrap: wrap;
+      height: auto;
+      padding-top: 24px;
+    }
+  }
+
+  &__burger {
+    cursor: pointer;
+
+    display: none;
+
+    width: 24px;
+    height: 18px;
+    margin-right: auto;
+    margin-left: 16px;
+    padding: 0;
+    border: 0;
+
+    background: linear-gradient(
+      $c-white 2px,
+      transparent 2px 8px,
+      $c-white 8px 10px,
+      transparent 10px 16px,
+      $c-white 16px
+    );
+
+    @include hover(opacity, 0.7);
+
+    @include max($mobile-max) {
+      display: block;
+    }
+  }
+
+  &__hire {
+    border-color: $c-blue;
+
+    @include hover(color, $c-blue);
+  }
+
+  &__content {
+    @extend %container;
+
+    padding-top: 120px;
+
+    @include max($desktop-max) {
+      padding-top: 80px;
+    }
+
+    @include max($mobile-max) {
+      padding-block: 40px;
+    }
+  }
+
+  &__title {
+    max-width: 300px;
+    font-size: 64px;
+    line-height: 68px;
+
+    @include max($tablet-max) {
+      max-width: 220px;
+      font-size: 40px;
+      line-height: 48px;
+    }
+  }
+
+  &__text {
+    max-width: 360px;
+    margin: 32px 0 96px;
+    font-size: 18px;
+    line-height: 27px;
+
+    @include max($tablet-max) {
+      max-width: 240px;
+      margin-bottom: 40px;
+    }
+  }
+}
+
+.nav {
+  @include max($mobile-max) {
+    display: none;
+    order: 1;
+    width: 100%;
+
+    &--open {
+      display: block;
+    }
+  }
+
+  &__list {
+    display: flex;
+    gap: 46px;
+
+    @include max($tablet-max) {
+      gap: 20px;
+    }
+
+    @include max($mobile-max) {
+      flex-direction: column;
+      align-items: flex-start;
+      padding-top: 24px;
+    }
+  }
+}
+
+.slider {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+
+  overflow: hidden;
+
+  width: 43%;
+  height: 85%;
+  border-radius: 32px 0;
+
+  @include max($mobile-max) {
+    position: relative;
+    width: 100%;
+    height: 320px;
+  }
+
+  &__image {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    object-fit: cover;
+
+    transition: opacity $duration;
+
+    &--active {
+      opacity: 1;
+    }
+  }
+
+  &__controls {
+    position: absolute;
+    bottom: 48px;
+    left: 62px;
+
+    display: flex;
+    gap: 16px;
+    align-items: center;
+
+    padding-right: 20px;
+
+    @include max($tablet-max) {
+      bottom: 24px;
+      left: 20px;
+    }
+  }
+
+  &__button {
+    cursor: pointer;
+
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+
+    background: $c-white;
+
+    @include hover(scale, 1.15);
+
+    // the arrow icons are white, so they are inverted to be seen on white
+    &::before {
+      content: '';
+
+      display: block;
+
+      height: 100%;
+
+      background: center / auto 12px no-repeat;
+      filter: invert(1);
+    }
+
+    &--prev::before {
+      background-image: url('../images/slider/arrow-left.svg');
+    }
+
+    &--next::before {
+      background-image: url('../images/slider/arrow-right.svg');
+    }
+  }
+
+  &__caption {
+    max-width: 240px;
+    margin-left: 8px;
+    font-size: 14px;
+    line-height: 20px;
+
+    @include max($tablet-max) {
+      display: none;
+    }
+  }
+
+  &__label {
+    font: 600 12px/20px $font-heading;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+}
