@@ -1,0 +1,145 @@
+.footer {
+  padding: 120px 0 64px;
+  border-radius: 32px 32px 0 0;
+  color: $c-white;
+  background: $c-dark;
+
+  @include max($mobile-max) {
+    padding-block: 64px 40px;
+  }
+
+  &__inner {
+    @extend %container;
+  }
+
+  &__columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20%;
+
+    @include max($mobile-max) {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 64px;
+    }
+  }
+
+  &__title {
+    margin-bottom: 40px;
+    font: 600 32px/42px $font-heading;
+
+    @include max($mobile-max) {
+      font-size: 24px;
+      line-height: 32px;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 120px;
+
+    @include max($tablet-max) {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-top: 64px;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 60px;
+
+    @include max($desktop-max) {
+      column-gap: 32px;
+    }
+
+    @include max($mobile-max) {
+      flex-direction: column;
+    }
+  }
+}
+
+.form {
+  &__field {
+    display: block;
+
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: 32px;
+    padding: 0 0 12px;
+    border: 0;
+    border-bottom: 1px solid $c-label;
+    border-radius: 0;
+
+    font: 500 14px/20px $font-heading;
+    color: $c-white;
+
+    background: transparent;
+    outline: 0;
+
+    transition: border-color $duration;
+
+    &:hover,
+    &:focus {
+      border-color: $c-blue;
+    }
+
+    &--message {
+      resize: vertical;
+      min-height: 72px;
+    }
+
+    &:autofill {
+      box-shadow: 0 0 0 100px $c-dark inset;
+
+      -webkit-text-fill-color: $c-white;
+    }
+  }
+}
+
+.contacts {
+  &__label {
+    margin: 32px 0 8px;
+
+    &:first-of-type {
+      margin-top: 0;
+    }
+  }
+
+  &__link {
+    font-size: 22px;
+    line-height: 30px;
+
+    @include hover(color, $c-blue);
+  }
+
+  &__socials {
+    display: flex;
+    gap: 40px;
+    margin-top: 16px;
+  }
+
+  &__social {
+    width: 24px;
+    height: 24px;
+    background: center / contain no-repeat;
+
+    @include hover(scale, 1.2);
+
+    &--facebook {
+      background-image: url('../images/icons/facebook.svg');
+    }
+
+    &--twitter {
+      background-image: url('../images/icons/twitter.svg');
+    }
+
+    &--instagram {
+      background-image: url('../images/icons/instagram.svg');
+    }
+  }
+}
