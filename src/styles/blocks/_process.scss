@@ -1,0 +1,115 @@
+.process {
+  padding: 260px 0 140px;
+  background: $c-bg;
+
+  @include max($mobile-max) {
+    padding-block: 64px;
+  }
+
+  &__inner {
+    @extend %container;
+
+    display: flex;
+    gap: 40px;
+    justify-content: space-between;
+
+    @include max($tablet-max) {
+      flex-direction: column;
+    }
+  }
+
+  &__info {
+    max-width: 360px;
+
+    .title {
+      margin-block: 16px 32px;
+    }
+  }
+
+  &__text {
+    margin-bottom: 20px;
+    line-height: 22px;
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(2, 263px);
+    flex-shrink: 0;
+    gap: 30px;
+    align-self: flex-start;
+
+    @include max($tablet-max) {
+      align-self: center;
+    }
+
+    @include max($mobile-max) {
+      grid-template-columns: minmax(0, 263px);
+    }
+  }
+}
+
+.step {
+  box-sizing: border-box;
+  padding: 32px;
+  border-radius: 16px;
+
+  background: $c-white;
+  box-shadow: 0 4px 20px rgb(37 55 87 / 5%);
+
+  @include hover(scale, 1.05);
+
+  &--raised {
+    transform: translateY(-50%);
+
+    @include max($mobile-max) {
+      transform: none;
+    }
+  }
+
+  &__number {
+    display: inline-block;
+
+    padding: 2px 12px;
+    border-radius: 12px;
+
+    font: 600 14px/20px $font-heading;
+    color: $c-blue;
+
+    background: $c-blue-pale;
+  }
+
+  &__list {
+    margin-block: 24px 32px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  &__link {
+    display: inline-flex;
+    gap: 16px;
+    align-items: center;
+
+    font: 600 14px/20px $font-heading;
+    color: $c-heading;
+
+    @include hover(color, $c-blue);
+
+    &::before {
+      content: '';
+
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+
+      background: $c-blue url('../images/icons/arrow.svg') center / 20px
+        no-repeat;
+
+      transition: scale $duration;
+    }
+
+    &:hover::before {
+      scale: 1.15;
+    }
+  }
+}
