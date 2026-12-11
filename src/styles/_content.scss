@@ -1,0 +1,487 @@
+@use 'utils/vars' as *;
+@use 'utils/mixins' as *;
+
+.about {
+  padding-block: 120px;
+  text-align: center;
+
+  &__inner {
+    @include container;
+  }
+
+  &__description {
+    max-width: 716px;
+    margin: 24px auto 0;
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  @media (min-width: $tablet) {
+    padding-block: 148px;
+
+    &__description {
+      font-size: 24px;
+    }
+  }
+}
+
+.expertise {
+  padding-block: 72px;
+  border-radius: $radius;
+  text-align: center;
+  background: $surface;
+
+  &__inner {
+    @include container;
+  }
+
+  &__title {
+    max-width: 260px;
+    margin-inline: auto;
+  }
+
+  &__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    align-items: center;
+
+    margin-top: 56px;
+  }
+
+  @media (min-width: $tablet) {
+    padding-block: 128px;
+
+    &__title {
+      max-width: none;
+    }
+
+    &__cards {
+      gap: 72px;
+      margin-top: 64px;
+    }
+  }
+
+  @media (min-width: $desktop) {
+    padding-bottom: 134px;
+
+    &__cards {
+      flex-direction: row;
+      gap: 30px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+  }
+}
+
+.expertise-card {
+  max-width: 362px;
+  transition: transform $duration;
+
+  &__image {
+    margin-inline: auto;
+    border-radius: $card-radius;
+    object-fit: cover;
+  }
+
+  &__title {
+    margin-top: 32px;
+    font: 600 20px / 1.4 $heading-font;
+    color: $heading;
+  }
+
+  &__description {
+    margin-top: 16px;
+  }
+
+  &:hover {
+    transform: translateY(-5px) scale(1.02);
+  }
+
+  @media (min-width: $desktop) {
+    width: 264px;
+
+    &__title {
+      margin-top: 40px;
+    }
+  }
+}
+
+.process {
+  padding-top: 120px;
+
+  &__inner {
+    @include container;
+  }
+
+  &__intro {
+    max-width: 362px;
+
+    > p + p {
+      margin-top: 16px;
+    }
+  }
+
+  &__title {
+    margin-block: 16px 24px;
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  @media (min-width: $tablet) {
+    padding-top: 148px;
+
+    &__intro {
+      max-width: 294px;
+    }
+
+    &__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px;
+      margin-top: 56px;
+    }
+  }
+
+  @media (min-width: $desktop) {
+    padding-top: 280px;
+
+    &__inner {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    &__intro {
+      margin-top: -24px;
+    }
+
+    &__cards {
+      gap: 20px;
+      margin-top: 0;
+    }
+  }
+
+  @media (min-width: $wide-desktop) {
+    &__intro {
+      max-width: 362px;
+    }
+
+    &__inner,
+    &__cards {
+      gap: 30px;
+    }
+  }
+}
+
+.process-card {
+  --card-offset: 0;
+
+  transform: translateY(var(--card-offset));
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-height: 264px;
+  padding: 32px;
+  border-radius: $card-radius;
+
+  background: $surface;
+  box-shadow: $card-shadow;
+
+  transition:
+    transform $duration,
+    box-shadow $duration;
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(var(--card-offset)) scale(1.02);
+    box-shadow: $hover-shadow;
+  }
+
+  &__number {
+    min-width: 46px;
+    padding: 2px 8px;
+    border-radius: 24px;
+
+    font: 600 13px / 1.5 $heading-font;
+    color: $accent;
+    text-align: center;
+
+    background: rgb(32 96 246 / 10%);
+  }
+
+  &__services {
+    margin-block: 24px 32px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  &__link {
+    display: inline-flex;
+    gap: 16px;
+    align-items: center;
+
+    margin-top: auto;
+
+    font: 600 15px / 1.5 $heading-font;
+    color: $heading;
+
+    transition: color $duration;
+
+    &::before {
+      content: '';
+
+      flex: 0 0 40px;
+
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+
+      background: $accent url('../images/slider/arrow-forward.svg') center /
+        16px no-repeat;
+
+      transition: background-color $duration;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $accent-hover;
+
+      &::before {
+        background-color: $accent-hover;
+      }
+    }
+  }
+
+  @media (min-width: $tablet) {
+    &:nth-child(even) {
+      --card-offset: -50%;
+    }
+  }
+}
+
+.testimonials {
+  padding-block: 120px;
+
+  &__inner {
+    @include container;
+  }
+
+  &__title {
+    max-width: 200px;
+    margin-top: 16px;
+  }
+
+  &__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+
+    margin-top: 48px;
+  }
+
+  @media (min-width: $tablet) {
+    padding-block: 148px;
+
+    &__cards {
+      gap: 30px;
+      margin-top: 56px;
+    }
+  }
+
+  @media (min-width: $desktop) {
+    &__cards {
+      flex-direction: row;
+      gap: 20px;
+      align-items: stretch;
+      justify-content: center;
+
+      margin-top: 84px;
+    }
+  }
+
+  @media (min-width: $wide-desktop) {
+    &__cards {
+      gap: 30px;
+    }
+  }
+}
+
+.review-card {
+  --portrait-size: 110px;
+  --portrait-min-height: 196px;
+  --ribbon-width: 46px;
+  --ribbon-height: 109px;
+  --ribbon-offset-x: 30px;
+  --ribbon-offset-y: 39px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 558px;
+  max-width: 100%;
+  min-height: 456px;
+  padding: 32px;
+  border-radius: $card-radius;
+
+  text-align: center;
+
+  background: $surface;
+  box-shadow: $card-shadow;
+
+  transition:
+    transform $duration,
+    box-shadow $duration;
+
+  &:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: $hover-shadow;
+  }
+
+  &__portrait {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: min(220px, 100%);
+    min-height: var(--portrait-min-height);
+
+    &::before,
+    &::after {
+      content: '';
+
+      position: absolute;
+      top: 50%;
+      left: 50%;
+
+      width: var(--ribbon-width);
+      height: var(--ribbon-height);
+      border-radius: 12px;
+
+      background: $accent;
+    }
+
+    &::before {
+      transform: translate(-50%, -50%)
+        translate(
+          calc(-1 * var(--ribbon-offset-x)),
+          calc(-1 * var(--ribbon-offset-y))
+        )
+        rotate(30deg);
+    }
+
+    &::after {
+      transform: translate(-50%, -50%)
+        translate(var(--ribbon-offset-x), var(--ribbon-offset-y)) rotate(30deg);
+    }
+  }
+
+  &__photo {
+    position: relative;
+    z-index: 1;
+
+    width: var(--portrait-size);
+    height: var(--portrait-size);
+    border-radius: 50%;
+
+    object-fit: cover;
+  }
+
+  &__quote {
+    max-width: 250px;
+    margin-block: 16px;
+    font-size: 13px;
+    font-weight: 600;
+
+    &::before {
+      content: '';
+
+      display: block;
+
+      width: 22px;
+      height: 20px;
+      margin: 0 auto 8px;
+
+      background: url('../images/testimonials/quote.svg') center / contain
+        no-repeat;
+    }
+  }
+
+  &__name {
+    margin-top: auto;
+    margin-bottom: 4px;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: $heading;
+  }
+
+  @media (min-width: $tablet) and (max-width: 1023px),
+    (min-width: $wide-desktop) {
+    --portrait-size: 140px;
+    --portrait-min-height: 260px;
+    --ribbon-width: 56px;
+    --ribbon-height: 139px;
+    --ribbon-offset-x: 48px;
+    --ribbon-offset-y: 40px;
+
+    min-height: 494px;
+  }
+
+  @media (min-width: $desktop) {
+    flex: 0 0 auto;
+    width: 292px;
+  }
+
+  @media (min-width: $wide-desktop) {
+    width: 362px;
+  }
+}
+
+.vision {
+  margin-bottom: 120px;
+  padding-block: 72px;
+  text-align: center;
+  background: $surface;
+
+  &__inner {
+    @include container;
+  }
+
+  &__description {
+    max-width: 754px;
+    margin: 24px auto 56px;
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  @media (min-width: $tablet) {
+    margin-bottom: 0;
+    padding-block: 200px;
+    background: $surface url('../images/Shapes.png') center / min(1451px, 100%)
+      auto no-repeat;
+
+    &__description {
+      margin-bottom: 64px;
+      font-size: 24px;
+    }
+  }
+
+  @media (min-width: $desktop) {
+    background-size: min(1451px, 91%) auto;
+
+    &__description {
+      max-width: 680px;
+    }
+  }
+}
