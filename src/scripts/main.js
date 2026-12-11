@@ -18,14 +18,18 @@ navigation.addEventListener('click', (event) => {
   }
 });
 
-document.addEventListener('click', (event) => {
+function closeMenuOutside(event) {
   if (
+    menuToggle.getAttribute('aria-expanded') === 'true' &&
     !menuToggle.contains(event.target) &&
     !navigation.contains(event.target)
   ) {
     setMenuOpen(false);
   }
-});
+}
+
+document.addEventListener('click', closeMenuOutside);
+document.addEventListener('focusin', closeMenuOutside);
 
 document.addEventListener('keydown', (event) => {
   if (
@@ -93,7 +97,4 @@ contactForm.addEventListener('submit', (event) => {
   }
 
   contactForm.reset();
-  history.replaceState(history.state, '', location.pathname + location.search);
-  document.querySelector('.header .logo').focus({ preventScroll: true });
-  window.scrollTo(0, 0);
 });
