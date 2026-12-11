@@ -1,0 +1,208 @@
+@use 'utils/vars' as *;
+@use 'utils/mixins' as *;
+
+.footer {
+  padding-block: 72px 80px;
+  border-radius: $radius $radius 0 0;
+  color: $surface;
+  background: $dark;
+
+  &__inner {
+    @include container;
+  }
+
+  &__columns,
+  &__bottom {
+    display: grid;
+  }
+
+  &__columns {
+    gap: 80px;
+  }
+
+  &__bottom {
+    gap: 48px;
+    margin-top: 80px;
+  }
+
+  @media (min-width: $tablet) {
+    padding-block: 180px 80px;
+    box-shadow: 0 -30px $surface;
+
+    &__columns {
+      gap: 120px;
+    }
+
+    &__bottom {
+      gap: 24px;
+      margin-top: 140px;
+    }
+  }
+
+  @media (min-width: $desktop) {
+    &__columns {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    &__form {
+      grid-column: span 5;
+    }
+
+    .contact {
+      grid-column: 7 / -1;
+    }
+
+    &__bottom {
+      grid-template-columns: auto 1fr;
+      place-items: center end;
+      margin-top: 120px;
+    }
+  }
+
+  @media (min-width: $wide-desktop) {
+    &__columns {
+      gap: 30px;
+    }
+
+    .contact {
+      grid-column-start: 8;
+    }
+  }
+}
+
+.contact-form {
+  max-width: 460px;
+  margin-top: 48px;
+
+  &__fields {
+    display: grid;
+    gap: 32px;
+  }
+
+  &__field {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 0 14px;
+    border: 0;
+    border-bottom: 1px solid $surface;
+    border-radius: 0;
+
+    font: 500 15px / 1.5 $heading-font;
+    color: $surface;
+
+    background: transparent;
+
+    transition: border-color $duration;
+
+    &::placeholder {
+      color: rgb(255 255 255 / 70%);
+    }
+
+    &:hover,
+    &:focus {
+      border-bottom-color: #88a8ff;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 1px #88a8ff;
+    }
+
+    &:autofill {
+      box-shadow: inset 0 0 0 100px $dark;
+
+      -webkit-text-fill-color: $surface;
+    }
+
+    &--message {
+      resize: vertical;
+      min-height: 66px;
+    }
+  }
+
+  &__submit {
+    width: 100%;
+    margin-top: 56px;
+  }
+
+  @media (min-width: $tablet) {
+    &__fields {
+      gap: 36px;
+    }
+
+    &__submit {
+      width: 264px;
+      margin-top: 64px;
+    }
+  }
+}
+
+.contact {
+  &__details {
+    display: grid;
+    gap: 40px;
+    margin-top: 48px;
+    font-style: normal;
+
+    .eyebrow {
+      margin-bottom: 8px;
+      color: rgb(255 255 255 / 64%);
+    }
+  }
+
+  &__link {
+    font-size: 24px;
+    font-weight: 600;
+    transition: color $duration;
+
+    &:hover {
+      color: #88a8ff;
+    }
+  }
+
+  &__socials {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+
+  &__social {
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    color: $surface;
+
+    transition: color $duration;
+
+    &::before {
+      content: '';
+
+      width: 32px;
+      height: 32px;
+
+      background: currentcolor;
+
+      mask: var(--social-icon) center / contain no-repeat;
+    }
+
+    &--facebook {
+      --social-icon: url('../images/socials/facebook.svg');
+    }
+
+    &--twitter {
+      --social-icon: url('../images/socials/twitter.svg');
+    }
+
+    &--instagram {
+      --social-icon: url('../images/socials/instagram.svg');
+    }
+
+    &:hover {
+      color: #88a8ff;
+    }
+  }
+}
