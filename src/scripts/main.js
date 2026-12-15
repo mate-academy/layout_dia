@@ -1,4 +1,5 @@
 import '../styles/main.scss';
+import photoImage from '../images/Photo.svg';
 
 const form = document.querySelector('.footer__form');
 
@@ -27,7 +28,7 @@ if (slider) {
 
   const slides = [
     {
-      image: './src/images/Photo.svg',
+      image: photoImage,
       alt: 'Person wearing a smartwatch',
     },
   ];
