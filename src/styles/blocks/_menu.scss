@@ -1,0 +1,86 @@
+@use '../utils' as *;
+
+.menu {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  transform: translateX(-100%);
+
+  overflow: auto;
+
+  visibility: hidden;
+  background-color: $c-dark;
+
+  transition:
+    transform $transition-duration,
+    visibility $transition-duration;
+
+  &--open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  &__top {
+    @include container;
+
+    display: flex;
+    align-items: center;
+    height: 72px;
+  }
+
+  &__close {
+    @include hover(opacity, 0.7);
+
+    cursor: pointer;
+
+    position: relative;
+
+    width: 40px;
+    height: 40px;
+    margin-left: 24px;
+    padding: 0;
+    border: 0;
+
+    background-color: transparent;
+
+    &::before,
+    &::after {
+      content: '';
+
+      position: absolute;
+      top: 19px;
+      left: 10px;
+      transform: rotate(45deg);
+
+      width: 20px;
+      height: 2px;
+
+      background-color: $c-white;
+    }
+
+    &::after {
+      transform: rotate(-45deg);
+    }
+  }
+
+  &__list {
+    @include container;
+
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: flex-start;
+
+    padding-block: 40px;
+  }
+
+  &__link {
+    @include caps;
+    @include hover(color, $c-accent);
+
+    font-size: 20px;
+    line-height: 30px;
+    color: $c-white;
+    text-decoration: none;
+  }
+}

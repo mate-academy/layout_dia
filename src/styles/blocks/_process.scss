@@ -1,0 +1,78 @@
+@use '../utils' as *;
+
+.process {
+  @include container;
+
+  display: grid;
+  gap: 40px;
+  padding-top: $section-padding-mobile;
+
+  @include on-tablet {
+    gap: 58px;
+    padding-top: $section-padding;
+  }
+
+  @include on-small-desktop {
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: start;
+  }
+
+  &__info {
+    @include on-tablet {
+      max-width: 264px;
+    }
+
+    @include on-small-desktop {
+      max-width: 330px;
+      padding-top: 105px;
+    }
+  }
+
+  &__label {
+    margin-bottom: 16px;
+  }
+
+  &__title {
+    @include title;
+
+    margin-bottom: 24px;
+  }
+
+  &__text {
+    @include text;
+
+    &:not(:last-child) {
+      margin-bottom: 21px;
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: 24px;
+
+    @include on-tablet {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    @include on-small-desktop {
+      grid-template-columns: repeat(2, 214px);
+      gap: 20px;
+      padding-top: 132px;
+    }
+
+    @include on-desktop {
+      grid-template-columns: repeat(2, 264px);
+      gap: 30px;
+    }
+  }
+
+  &__item {
+    @include on-tablet {
+      &:nth-child(even) {
+        transform: translateY(-50%);
+      }
+    }
+  }
+}

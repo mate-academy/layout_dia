@@ -1,0 +1,93 @@
+@use '../utils' as *;
+
+.review {
+  @include hover(transform, scale($hover-scale));
+
+  padding: 40px 24px 34px;
+  border-radius: $card-radius;
+
+  text-align: center;
+
+  background-color: $c-white;
+  box-shadow: $card-shadow;
+
+  &__photo {
+    position: relative;
+    width: 205px;
+    height: 233px;
+    margin: 0 auto 34px;
+
+    &::before,
+    &::after {
+      content: '';
+
+      position: absolute;
+      transform: rotate(30deg);
+
+      width: 64px;
+      height: 140px;
+      border-radius: 14px;
+
+      background-color: $c-accent;
+    }
+
+    &::before {
+      top: 2px;
+      left: 26px;
+    }
+
+    &::after {
+      right: 26px;
+      bottom: 2px;
+    }
+  }
+
+  &__avatar {
+    position: absolute;
+    z-index: 1;
+    top: 47px;
+    left: 32px;
+
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+
+    object-fit: cover;
+  }
+
+  &__text {
+    max-width: 340px;
+    margin: 0 auto 16px;
+    font-size: 14px;
+    line-height: 20px;
+
+    &::before {
+      content: '';
+
+      display: block;
+
+      height: 20px;
+      margin-bottom: 8px;
+
+      background: url('../images/icons/quote.svg') center / contain no-repeat;
+    }
+
+    @include on-desktop {
+      max-width: 250px;
+      min-height: 88px;
+    }
+  }
+
+  &__author {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 24px;
+    color: $c-title;
+  }
+
+  &__company {
+    @include caps;
+
+    color: $c-label;
+  }
+}

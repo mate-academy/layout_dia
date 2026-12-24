@@ -1,0 +1,71 @@
+@use '../utils' as *;
+
+.card {
+  @include hover(transform, scale($hover-scale));
+
+  height: 264px;
+  padding: 32px;
+  border-radius: $card-radius;
+
+  background-color: $c-white;
+  box-shadow: $card-shadow;
+
+  &__number {
+    width: 46px;
+    margin-bottom: 24px;
+    border-radius: 12px;
+
+    font-family: $font-title;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 24px;
+    color: $c-accent;
+    text-align: center;
+
+    background-color: $c-accent-light;
+  }
+
+  &__list {
+    margin-bottom: 30px;
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  &__link {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+
+    width: fit-content;
+
+    font-family: $font-title;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    color: $c-title;
+    text-decoration: none;
+
+    transition: color $transition-duration;
+
+    &::before {
+      content: '';
+
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+
+      background: $c-accent url('../images/icons/arrow.svg') center / 16px
+        no-repeat;
+
+      transition: transform $transition-duration;
+    }
+
+    &:hover {
+      color: $c-accent;
+    }
+
+    &:hover::before {
+      transform: scale(1.2);
+    }
+  }
+}

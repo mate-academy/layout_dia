@@ -1,0 +1,61 @@
+@use '../utils' as *;
+
+.footer {
+  @include container;
+
+  padding-block: 64px;
+  border-radius: $block-radius $block-radius 0 0;
+  background-color: $c-dark;
+
+  @include on-tablet {
+    padding-block: 180px 80px;
+  }
+
+  &__content {
+    display: grid;
+    gap: 80px;
+
+    @include on-tablet {
+      row-gap: 120px;
+    }
+
+    @include on-small-desktop {
+      grid-template-columns: 380px 1fr;
+      gap: 105px 88px;
+    }
+
+    @include on-desktop {
+      grid-template-columns: 459px 460px;
+      column-gap: 0;
+      justify-content: space-between;
+    }
+  }
+
+  &__title {
+    @include title;
+
+    margin-bottom: 40px;
+    color: $c-white;
+  }
+
+  &__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    @include on-tablet {
+      gap: 24px;
+    }
+
+    @include on-small-desktop {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__logo {
+    align-self: flex-start;
+  }
+}
