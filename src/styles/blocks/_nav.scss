@@ -1,0 +1,30 @@
+@use '../utils' as *;
+
+.nav {
+  &__list {
+    display: flex;
+    gap: 46px;
+  }
+
+  &__link {
+    @include caps;
+    @include hover(color, $c-accent);
+
+    color: $c-white;
+    text-decoration: none;
+  }
+
+  &--footer &__list {
+    flex-direction: column;
+    gap: 24px;
+
+    @include on-tablet {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    @include on-desktop {
+      gap: 62px;
+    }
+  }
+}

@@ -1,0 +1,57 @@
+@use '../utils' as *;
+
+.form {
+  display: grid;
+  gap: 32px;
+
+  @include on-tablet {
+    max-width: 459px;
+  }
+
+  &__field {
+    @include hover(border-color, $c-accent);
+
+    width: 100%;
+    height: 56px;
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid $c-footer-label;
+    border-radius: 0;
+
+    font-family: $font-title;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: $c-white;
+
+    background-color: transparent;
+
+    &::placeholder {
+      color: $c-footer-label;
+      opacity: 1;
+    }
+
+    &:focus {
+      border-color: $c-accent;
+      outline: none;
+    }
+
+    &:-webkit-autofill {
+      box-shadow: inset 0 0 0 100px $c-dark;
+      caret-color: $c-white;
+
+      -webkit-text-fill-color: $c-white;
+    }
+
+    &--message {
+      resize: vertical;
+      height: 88px;
+      min-height: 88px;
+      padding-block: 12px 4px;
+    }
+  }
+
+  &__button {
+    margin-top: 16px;
+  }
+}

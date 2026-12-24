@@ -1,0 +1,115 @@
+@use '../utils' as *;
+
+.slider {
+  position: relative;
+  overflow: hidden;
+  height: 390px;
+  border-radius: $block-radius;
+
+  @include on-small-desktop {
+    border-radius: $block-radius 0;
+  }
+
+  &__list {
+    display: flex;
+    height: 100%;
+    transition: transform $transition-duration;
+  }
+
+  &__item {
+    position: relative;
+    flex: 0 0 100%;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 50% 0 0;
+      background-image: linear-gradient(transparent, rgba(44, 44, 44, 0.6));
+    }
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__caption {
+    position: absolute;
+    z-index: 1;
+    bottom: 30px;
+    left: 20px;
+
+    width: 240px;
+
+    color: $c-white;
+
+    @include on-tablet {
+      left: 41px;
+    }
+
+    @include on-small-desktop {
+      bottom: 46px;
+      left: 180px;
+    }
+
+    @include on-desktop {
+      left: 152px;
+    }
+  }
+
+  &__title {
+    @include caps;
+
+    margin-bottom: 8px;
+  }
+
+  &__text {
+    min-height: 42px;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  &__controls {
+    position: absolute;
+    z-index: 1;
+    bottom: 112px;
+    left: 20px;
+
+    display: flex;
+    gap: 16px;
+
+    @include on-tablet {
+      left: 41px;
+    }
+
+    @include on-small-desktop {
+      bottom: 66px;
+      left: 77px;
+    }
+
+    @include on-desktop {
+      left: 47px;
+    }
+  }
+
+  &__button {
+    @include hover(transform, scale(1.1));
+    @include icon('../images/slider/arrow-right.svg', $c-title, 6px 10px);
+
+    cursor: pointer;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+
+    background-color: $c-white;
+
+    &--prev::before {
+      transform: scaleX(-1);
+    }
+  }
+}
