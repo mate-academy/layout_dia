@@ -1,0 +1,102 @@
+@use '../utils/vars';
+@use '../utils/mixins';
+@use '../utils/extends';
+
+.header {
+  position: relative;
+  color: var(--secondary-text-color);
+  background-color: var(--accent-bg-color);
+
+  &__content {
+    position: relative;
+
+    display: flex;
+    gap: 24px;
+    align-items: center;
+
+    height: 56px;
+
+    @include mixins.on-desktop {
+      gap: 0;
+      justify-content: space-between;
+      height: 124px;
+    }
+  }
+
+  &__burger {
+    display: flex;
+    align-items: center;
+    padding-block: 12px;
+    color: inherit;
+
+    @include mixins.on-desktop {
+      display: none;
+    }
+  }
+
+  &__burger-icon {
+    display: block;
+
+    box-sizing: border-box;
+    width: 18px;
+    height: 8px;
+    border-top: 2px solid currentcolor;
+    border-bottom: 2px solid currentcolor;
+  }
+
+  &__nav {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    transform: translateX(-100%);
+
+    overflow-y: auto;
+
+    visibility: hidden;
+    background-color: var(--accent-bg-color);
+
+    transition:
+      transform vars.$transition-duration,
+      visibility vars.$transition-duration;
+
+    @include mixins.content-padding-inline;
+
+    &:target {
+      transform: none;
+      visibility: visible;
+    }
+
+    @include mixins.on-desktop {
+      position: static;
+      transform: none;
+
+      overflow: visible;
+
+      padding-inline: 0;
+
+      visibility: visible;
+      background: none;
+
+      transition: none;
+    }
+  }
+
+  &__cta {
+    @extend %poppins-700;
+
+    margin-left: auto;
+
+    font-size: 13px;
+    line-height: 150%;
+    color: inherit;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+
+    @include mixins.underline-on-hover(8px, var(--accent-color));
+
+    @include mixins.on-desktop {
+      margin-left: 0;
+    }
+  }
+}

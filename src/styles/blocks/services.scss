@@ -1,0 +1,200 @@
+@use '../utils/vars';
+@use '../utils/mixins';
+@use '../utils/extends';
+
+.services {
+  padding-block: 120px;
+
+  @include mixins.on-tablet {
+    padding-block: 148px;
+  }
+
+  &__content {
+    @include mixins.page-grid;
+
+    row-gap: 48px;
+
+    @include mixins.on-tablet {
+      row-gap: 56px;
+    }
+  }
+
+  &__info {
+    grid-column: 1 / -1;
+    grid-row: 1;
+
+    @include mixins.on-tablet {
+      grid-column: 1 / span 3;
+    }
+
+    @include mixins.on-small-desktop {
+      grid-column: 1 / span 4;
+    }
+  }
+
+  &__subtitle {
+    @extend %poppins-700;
+
+    margin-bottom: 16px;
+
+    font-size: 13px;
+    line-height: 100%;
+    color: var(--subtitle-color);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+  }
+
+  &__title {
+    margin-bottom: 24px;
+  }
+
+  &__desc {
+    display: grid;
+    row-gap: 1em;
+    font-size: 14px;
+    line-height: 150%;
+  }
+
+  &__cards {
+    --cards-offset: 0px;
+
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    row-gap: 24px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    @include mixins.on-tablet {
+      grid-template-columns: subgrid;
+      row-gap: 30px;
+    }
+
+    @include mixins.on-small-desktop {
+      --cards-offset: 100px;
+
+      grid-column: 7 / -1;
+      grid-row: 1;
+      padding-top: var(--cards-offset);
+    }
+  }
+
+  &__card {
+    --card-color: var(--add-1-color);
+    --card-shift: 0;
+    --card-scale: 1;
+
+    transform: translateY(var(--card-shift)) scale(var(--card-scale));
+
+    justify-self: center;
+
+    width: 100%;
+    max-width: 264px;
+    padding: 32px;
+    border-radius: 24px;
+
+    background-color: var(--secondary-bg-color);
+
+    transition: transform vars.$transition-duration;
+
+    &:hover {
+      --card-scale: #{vars.$card-hover-scale};
+    }
+
+    @for $i from 1 through 4 {
+      &--color-#{$i} {
+        --card-color: var(--add-#{$i}-color);
+      }
+    }
+
+    @include mixins.on-tablet {
+      grid-column: span 3;
+      justify-self: stretch;
+      max-width: none;
+
+      &:nth-child(even) {
+        --card-shift: -50%;
+      }
+    }
+  }
+
+  &__number {
+    @extend %poppins-600;
+
+    position: relative;
+    z-index: 0;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 24px;
+    padding: 8px 12px;
+
+    font-size: 13px;
+    line-height: 100%;
+    color: var(--card-color);
+    text-transform: uppercase;
+
+    &::after {
+      content: '';
+
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+
+      border-radius: 24px;
+
+      opacity: 0.1;
+      background-color: currentcolor;
+    }
+  }
+
+  &__offerings {
+    @extend %open-sans-600;
+
+    margin: 0 0 32px;
+    padding: 0;
+
+    font-size: 13px;
+    line-height: 150%;
+    list-style: none;
+  }
+
+  &__link {
+    @extend %poppins-700;
+
+    position: relative;
+
+    display: inline-block;
+
+    padding-left: 56px;
+
+    font-size: 15px;
+    line-height: 40px;
+    color: vars.$card-link-color;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+
+      position: absolute;
+      top: 0;
+      left: 0;
+
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+
+      background-color: var(--card-color);
+      background-image: url('/src/images/arrow.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    @include mixins.scale-pseudo-on-hover('::after', 1.2);
+  }
+}

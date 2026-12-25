@@ -1,0 +1,258 @@
+@use '../utils/mixins';
+@use '../utils/extends';
+
+.testimonials {
+  margin-bottom: -16px;
+  padding-bottom: 136px;
+
+  @include mixins.on-tablet {
+    padding-bottom: 0;
+  }
+
+  &__content {
+    padding-bottom: 120px;
+
+    @include mixins.on-tablet {
+      padding-bottom: 148px;
+    }
+
+    @include mixins.on-small-desktop {
+      margin-bottom: 186px;
+    }
+
+    @include mixins.on-desktop {
+      margin-bottom: 148px;
+    }
+  }
+
+  &__subtitle {
+    @extend %poppins-700;
+
+    margin-bottom: 16px;
+
+    font-size: 13px;
+    line-height: 100%;
+    color: var(--subtitle-color);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+  }
+
+  &__title {
+    &--top {
+      margin-bottom: 48px;
+
+      @include mixins.on-tablet {
+        margin-bottom: 56px;
+      }
+
+      @include mixins.on-small-desktop {
+        margin-bottom: 85px;
+      }
+    }
+  }
+
+  &__cards {
+    @include mixins.page-grid;
+
+    row-gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include mixins.on-tablet {
+      row-gap: 30px;
+    }
+  }
+
+  &__card {
+    --card-color: var(--add-1-color);
+
+    position: relative;
+
+    grid-column: 1 / -1;
+
+    width: 100%;
+    padding: 75px 42px 32px;
+    border-radius: 16px;
+
+    text-align: center;
+
+    background-color: var(--secondary-bg-color);
+
+    @include mixins.scale-on-hover(1.05);
+
+    @include mixins.on-small-desktop {
+      grid-column: span 4;
+    }
+
+    @for $i from 1 through 4 {
+      &--color-#{$i} {
+        --card-color: var(--add-#{$i}-color);
+      }
+    }
+  }
+
+  &__card-photo {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    aspect-ratio: 1;
+    width: 100%;
+    max-width: 196px;
+    margin: 0 auto 24px;
+
+    @include mixins.on-tablet {
+      max-width: 250px;
+    }
+
+    @include mixins.on-small-desktop {
+      max-width: 196px;
+    }
+
+    @include mixins.on-desktop {
+      max-width: 250px;
+    }
+
+    &::after,
+    &::before {
+      content: '';
+
+      position: absolute;
+      transform: rotate(40deg);
+
+      display: block;
+
+      width: 22.4%;
+      height: 55.6%;
+      border-radius: 12px;
+
+      background-color: var(--card-color);
+    }
+
+    &::after {
+      top: 0;
+      left: 20.4%;
+    }
+
+    &::before {
+      right: 20.4%;
+      bottom: 0;
+    }
+  }
+
+  &__card-img {
+    position: relative;
+    z-index: 1;
+
+    display: block;
+
+    aspect-ratio: 1;
+    width: 56%;
+    border-radius: 50%;
+
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &__card-desc {
+    @extend %open-sans-600;
+
+    position: relative;
+
+    max-width: 362px;
+    margin-bottom: 16px;
+    margin-inline: auto;
+
+    font-size: 13px;
+    line-height: 150%;
+    color: var(--main-text-color);
+
+    &::before {
+      content: '';
+
+      display: block;
+
+      width: 24px;
+      height: 24px;
+      margin: 0 auto 8px;
+
+      background-color: var(--card-color);
+
+      -webkit-mask: url('/src/images/quote.svg') center / contain no-repeat;
+      mask: url('/src/images/quote.svg') center / contain no-repeat;
+    }
+  }
+
+  &__card-name {
+    @extend %open-sans-600;
+
+    margin-bottom: 4px;
+    font-size: 13px;
+    line-height: 150%;
+    color: var(--title-color);
+  }
+
+  &__card-profession {
+    @extend %poppins-700;
+
+    font-size: 13px;
+    line-height: 100%;
+    color: var(--subtitle-color);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+  }
+
+  &__vision {
+    padding-block: 72px;
+    text-align: center;
+    background-color: var(--secondary-bg-color);
+
+    @include mixins.on-tablet {
+      padding-block: 216px 256px;
+
+      background-image: url('/src/images/shapes.png');
+      background-repeat: no-repeat;
+      background-position-x: center;
+      background-position-y: 63px;
+      background-size: contain;
+    }
+
+    @include mixins.on-small-desktop {
+      padding-block: 214px 395px;
+    }
+  }
+
+  &__vision-title {
+    margin-bottom: 24px;
+    font-size: 44px;
+    line-height: 120%;
+
+    @include mixins.on-tablet {
+      font-size: 52px;
+    }
+
+    @include mixins.on-small-desktop {
+      line-height: 150%;
+    }
+  }
+
+  &__vision-desc {
+    @extend %open-sans-600;
+
+    margin-bottom: 56px;
+    font-size: 22px;
+    line-height: 150%;
+
+    @include mixins.on-tablet {
+      margin-bottom: 64px;
+    }
+  }
+
+  &__vision-button {
+    max-width: 280px;
+    margin-inline: auto;
+  }
+}
