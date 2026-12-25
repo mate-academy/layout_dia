@@ -12,17 +12,14 @@ switcher.addEventListener('click', () => {
 /* Hero slider */
 const slides = [
   {
-    image: '/src/images/slider/slide-img-1.jpg',
     title: 'INTRO',
     text: 'By the same illusion which lifts the horizon.',
   },
   {
-    image: '/src/images/slider/slide-img-2.png',
     title: 'SECOND',
     text: 'By the same illusion which lifts the horizon.',
   },
   {
-    image: '/src/images/slider/slide-img-3.png',
     title: 'THIRD',
     text: 'By the same illusion which lifts the horizon.',
   },
@@ -40,7 +37,7 @@ const nextButton = slider.querySelector('.slider__button--next');
 function showSlide() {
   const slide = slides[currentIndex];
 
-  image.style.backgroundImage = `url('${slide.image}')`;
+  image.className = `slider__bg-img slider__bg-img--${currentIndex + 1}`;
   title.textContent = slide.title;
   description.textContent = slide.text;
 }
