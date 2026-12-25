@@ -45,29 +45,36 @@
   }
 
   &__button {
-    cursor: pointer;
-
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex: 0 0 32px;
-
     width: 32px;
     height: 32px;
     padding: 0;
     border: none;
     border-radius: 50%;
+    background-color: var(--secondary-bg-color);
+    cursor: pointer;
 
-    background-color: transparent;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
+    @include mixins.scale-on-hover(vars.$hover-scale);
 
-    @include mixins.scale-on-hover(1.1);
+    &::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 10px;
+      background-color: var(--title-color);
+      -webkit-mask: var(--arrow) center / contain no-repeat;
+      mask: var(--arrow) center / contain no-repeat;
+    }
 
     &--prev {
-      background-image: url('/src/images/slider/arrow-left.svg');
+      --arrow: url('../images/slider/arrow-left.svg');
     }
 
     &--next {
-      background-image: url('/src/images/slider/arrow-right.svg');
+      --arrow: url('../images/slider/arrow-right.svg');
     }
   }
 
