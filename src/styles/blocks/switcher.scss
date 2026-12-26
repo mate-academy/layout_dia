@@ -1,0 +1,67 @@
+@use '../utils/vars';
+@use '../utils/mixins';
+
+.theme-switcher {
+  cursor: pointer;
+
+  position: absolute;
+  top: 50%;
+  left: -17px;
+  transform: translateY(-50%);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  box-sizing: content-box;
+  width: 10px;
+  height: 28px;
+  padding: 1px;
+  border: 1px dashed var(--accent-color);
+  border-radius: 20px;
+
+  background: transparent;
+
+  transition: border-color vars.$transition-duration;
+
+  @include mixins.on-tablet {
+    left: -27px;
+  }
+
+  @include mixins.on-small-desktop {
+    left: -34px;
+  }
+
+  &::after {
+    content: '';
+
+    display: block;
+
+    aspect-ratio: 1;
+    width: 100%;
+    border-radius: 50%;
+
+    background-color: var(--accent-color);
+
+    transition:
+      background-color vars.$transition-duration,
+      transform vars.$transition-duration;
+  }
+
+  &--theme-2::after {
+    transform: translateY(180%);
+  }
+
+  &:hover {
+    border-color: var(--accent-color-hover);
+
+    &::after {
+      background-color: var(--accent-color-hover);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
+  }
+}

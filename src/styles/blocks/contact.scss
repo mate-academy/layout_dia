@@ -1,0 +1,144 @@
+@use '../utils/mixins';
+@use '../utils/extends';
+
+.contact {
+  border-radius: 16px 16px 0 0;
+  background-color: var(--accent-bg-color);
+
+  &__content {
+    @include mixins.page-grid;
+
+    row-gap: 80px;
+    padding-block: 72px 80px;
+    color: var(--secondary-text-color);
+
+    @include mixins.on-tablet {
+      row-gap: 120px;
+      padding-block: 180px 139px;
+    }
+
+    @include mixins.on-desktop {
+      padding-block: 180px 120px;
+    }
+  }
+
+  &__form-block,
+  &__info {
+    grid-column: 1 / -1;
+
+    @include mixins.on-tablet {
+      grid-column: 1 / span 4;
+    }
+  }
+
+  @include mixins.on-small-desktop {
+    &__form-block {
+      grid-column: 1 / span 5;
+    }
+
+    &__info {
+      grid-column: 7 / -1;
+    }
+  }
+
+  &__form-title,
+  &__info-title {
+    margin-bottom: 48px;
+    color: inherit;
+
+    @include mixins.on-tablet {
+      margin-bottom: 56px;
+    }
+  }
+
+  &__form-button {
+    margin-top: 16px;
+
+    @include mixins.on-tablet {
+      margin-top: 32px;
+    }
+  }
+
+  &__info-groups {
+    display: flex;
+    flex-direction: column;
+    row-gap: 40px;
+
+    @include mixins.on-tablet {
+      row-gap: 48px;
+    }
+  }
+
+  &__info-label {
+    @extend %poppins-700;
+
+    margin-bottom: 8px;
+
+    font-size: 13px;
+    line-height: 100%;
+    color: inherit;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+
+    opacity: 0.5;
+  }
+
+  &__info-address {
+    font-style: normal;
+  }
+
+  &__info-link {
+    text-decoration: none;
+
+    @include mixins.underline-on-hover(8px, var(--accent-color));
+  }
+
+  &__info-link,
+  &__info-address {
+    @extend %open-sans-600;
+
+    font-size: 24px;
+    line-height: 150%;
+    color: inherit;
+  }
+
+  &__socials {
+    display: flex;
+    column-gap: 32px;
+
+    margin: 0;
+    padding: 0;
+    padding-top: 8px;
+
+    list-style: none;
+  }
+
+  &__social-link {
+    display: block;
+
+    width: 32px;
+    height: 32px;
+
+    background-color: var(--secondary-text-color);
+
+    -webkit-mask: center / contain no-repeat;
+    mask: center / contain no-repeat;
+
+    @include mixins.hover(background-color, var(--social-icon-color));
+  }
+
+  &__social-link--facebook {
+    -webkit-mask-image: url('../images/icons/facebook.svg');
+    mask-image: url('../images/icons/facebook.svg');
+  }
+
+  &__social-link--twitter {
+    -webkit-mask-image: url('../images/icons/twitter.svg');
+    mask-image: url('../images/icons/twitter.svg');
+  }
+
+  &__social-link--instagram {
+    -webkit-mask-image: url('../images/icons/instagram.svg');
+    mask-image: url('../images/icons/instagram.svg');
+  }
+}

@@ -1,0 +1,77 @@
+@use '../utils/vars';
+@use '../utils/mixins';
+
+.hero {
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 0 0 #{vars.$slider-radius} #{vars.$slider-radius};
+
+  color: var(--secondary-text-color);
+
+  background-color: var(--accent-bg-color);
+
+  @include mixins.on-small-desktop {
+    border-radius: var(--hero-radius-desktop);
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+
+    @include mixins.page-grid;
+
+    row-gap: 48px;
+
+    @include mixins.on-tablet {
+      row-gap: 147px;
+    }
+
+    @include mixins.on-small-desktop {
+      row-gap: 0;
+      align-items: center;
+    }
+  }
+
+  &__about {
+    grid-column: 1 / -1;
+
+    @include mixins.on-small-desktop {
+      grid-column: 1 / span 5;
+      grid-row: 1;
+      max-width: 361px;
+    }
+
+    @include mixins.on-desktop {
+      grid-column: 1 / span 4;
+    }
+  }
+
+  &__title {
+    margin-bottom: 32px;
+
+    @include mixins.on-tablet {
+      margin-bottom: 24px;
+    }
+
+    @include mixins.on-desktop {
+      margin-bottom: 32px;
+    }
+  }
+
+  &__desc {
+    margin-bottom: 72px;
+    font-size: 18px;
+    line-height: 150%;
+
+    @include mixins.on-tablet {
+      max-width: 362px;
+      margin-bottom: 56px;
+    }
+
+    @include mixins.on-small-desktop {
+      margin-bottom: 83px;
+    }
+  }
+}
