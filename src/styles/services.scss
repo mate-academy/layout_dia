@@ -1,0 +1,269 @@
+@use './utils/mixins' as *;
+@use './utils/vars' as *;
+
+.services {
+  width: 100%;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+
+    width: calc(100% - 40px);
+    max-width: 1200px;
+    margin: 120px auto 0;
+
+    @include on-tablet {
+      width: calc(100% - 80px);
+      margin: 148px auto 0;
+    }
+
+    @include on-small-desctop {
+      display: grid;
+      grid-template-columns: 294px 448px;
+      column-gap: 176px;
+      justify-content: center;
+
+      width: calc(100% - 108px);
+      min-height: 687px;
+      margin: 148px auto 0;
+    }
+
+    @include on-design {
+      grid-template-columns: 364px 558px;
+      column-gap: 226px;
+      justify-content: initial;
+
+      width: 1148px;
+      margin: 148px 225px 0;
+    }
+
+    @include on-large-screens {
+      margin: 148px 707px 0 705px;
+    }
+  }
+
+  // INTRO
+
+  &__intro {
+    width: 282px;
+
+    @include on-tablet {
+      width: 266px;
+      min-height: 312px;
+    }
+
+    @include on-small-desctop {
+      width: 294px;
+      min-height: 214px;
+      padding-top: 103px;
+    }
+
+    @include on-design {
+      width: 364px;
+    }
+  }
+
+  &__label {
+    margin-bottom: 16px;
+
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 100%;
+    color: #c0cdd7;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+  }
+
+  &__title {
+    margin-bottom: 24px;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 130%;
+  }
+
+  &__paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    padding: 0 0 48px;
+
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  &__description {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 150%;
+    color: #6c788b;
+  }
+
+  // CARDS CONTAINER
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+
+    @include on-tablet {
+      position: relative;
+
+      display: block;
+
+      width: 558px;
+      height: 690px;
+      margin: -93px auto 0;
+    }
+
+    @include on-small-desctop {
+      width: 448px;
+      height: 687px;
+      margin: 0;
+    }
+
+    @include on-design {
+      width: 558px;
+      height: 690px;
+    }
+  }
+
+  // CARD
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+    width: $stand-width;
+    height: 264px;
+    border-radius: 16px;
+
+    background-color: #fff;
+
+    @include hover(transform, scale(1.05));
+
+    @include on-tablet {
+      position: absolute;
+      width: 264px;
+      height: 264px;
+
+      &:nth-child(1) {
+        top: 132px;
+        left: 0;
+      }
+
+      &:nth-child(2) {
+        top: 0;
+        left: 294px;
+      }
+
+      &:nth-child(3) {
+        top: 426px;
+        left: 0;
+      }
+
+      &:nth-child(4) {
+        top: 294px;
+        left: 294px;
+      }
+    }
+
+    @include on-small-desctop {
+      width: 214px;
+      min-height: 264px;
+
+      &:nth-child(1) {
+        top: 132px;
+        left: 0;
+      }
+
+      &:nth-child(2) {
+        top: 0;
+        left: 234px;
+      }
+
+      &:nth-child(3) {
+        top: 426px;
+        left: 0;
+      }
+
+      &:nth-child(4) {
+        top: 294px;
+        left: 234px;
+      }
+    }
+
+    @include on-design {
+      width: 264px;
+      min-height: 264px;
+
+      &:nth-child(2),
+      &:nth-child(4) {
+        left: 294px;
+      }
+    }
+  }
+
+  // CARD NUMBER
+
+  &-card__number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 24px;
+    margin: 32px 0 24px 32px;
+    border-radius: 23px;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #2060f6;
+
+    background-color: rgba(32, 96, 246, 0.1);
+  }
+
+  // CARD LIST
+
+  &-card__list {
+    display: flex;
+    flex-direction: column;
+
+    max-width: 200px;
+    height: 80px;
+
+    font-family: 'Open Sans', sans-serif;
+    list-style: none;
+
+    li {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 150%;
+      color: #6c788b;
+    }
+  }
+
+  // CARD LINK
+
+  &-card__link {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+
+    margin: 32px 0 32px 32px;
+
+    color: #334563;
+    text-decoration: none;
+
+    @include hover(transform, scale(1.05));
+  }
+
+  &-card__link-text {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 100%;
+    color: #334563;
+  }
+}

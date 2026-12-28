@@ -1,0 +1,343 @@
+@use './utils/mixins' as *;
+@use './utils/vars' as *;
+
+.testimonial {
+  width: 282px;
+  max-width: 1200px;
+  margin: 120px auto 0;
+
+  &__break {
+    display: none;
+
+    @include on-tablet {
+      display: block;
+    }
+  }
+
+  @include on-tablet {
+    width: 558px;
+    margin: 148px auto 0;
+  }
+
+  @include on-small-desctop {
+    width: 916px;
+    margin: 151px auto 0;
+  }
+
+  @include on-design {
+    width: 1146px;
+    margin: 148px auto 0;
+  }
+
+  @include on-large-screens {
+    margin: 148px 707px 0 705px;
+  }
+
+  &__intro {
+    min-height: 84px;
+    margin: 0 0 48px;
+
+    @include on-tablet {
+      min-height: 132px;
+      margin: 0 0 56px;
+    }
+
+    @include on-small-desctop {
+      width: 362px;
+      min-height: 132px;
+      margin: 0 0 85px;
+    }
+  }
+
+  &__label {
+    margin-bottom: 16px;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 100%;
+    color: #c0cdd7;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+  }
+
+  &__title {
+    width: 280px;
+    min-height: 48px;
+
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 150%;
+    color: #253757;
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    justify-content: center;
+
+    @include on-tablet {
+      gap: 30px;
+    }
+
+    @include on-small-desctop {
+      grid-template-columns: repeat(3, 293px);
+      gap: 0 20px;
+      justify-content: center;
+    }
+
+    @include on-design {
+      grid-template-columns: repeat(3, 362px);
+      column-gap: 30px;
+    }
+  }
+}
+
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  place-self: center center;
+
+  width: $stand-width;
+  min-height: 456px;
+  border-radius: 16px;
+
+  text-align: center;
+
+  background-color: #fff;
+
+  @include on-tablet {
+    width: 558px;
+    min-height: 458px;
+  }
+
+  @include on-small-desctop {
+    width: 293px;
+    min-height: 456px;
+  }
+
+  @include on-design {
+    width: 362px;
+    min-height: 494px;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    width: 100%;
+    padding: 24px 0 0;
+
+    @include on-tablet {
+      width: 362px;
+      min-height: 80px;
+    }
+
+    @include on-small-desctop {
+      width: 100%;
+      min-height: unset;
+      padding: 24px 0 0;
+    }
+  }
+
+  &__photo {
+    position: relative;
+
+    flex-shrink: 0;
+
+    width: 196px;
+    height: 196px;
+    margin: 32px auto 0;
+
+    @include on-tablet {
+      width: 250px;
+      height: 250px;
+    }
+
+    @include on-small-desctop {
+      width: 196px;
+      height: 196px;
+    }
+  }
+
+  &__photo-art {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 110px;
+    height: 110px;
+
+    @include on-tablet {
+      width: 140px;
+      height: 140px;
+    }
+
+    @include on-small-desctop {
+      width: 110px;
+      height: 110px;
+    }
+  }
+
+  &__image {
+    position: relative;
+    z-index: 1;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+
+    object-fit: cover;
+  }
+
+  &__decor {
+    position: absolute;
+    z-index: 0;
+    width: 109px;
+    height: 44px;
+
+    @include on-tablet {
+      width: 139px;
+      height: 56px;
+    }
+
+    @include on-small-desctop {
+      width: 109px;
+      height: 44px;
+    }
+
+    &::before {
+      content: '';
+
+      position: absolute;
+      inset: 0;
+      transform: rotate(-60deg);
+
+      border-radius: 12px;
+
+      background-color: #2060f6;
+    }
+
+    &--first {
+      top: -5.3px;
+      left: -35.5px;
+    }
+
+    &--second {
+      top: 70.4px;
+      left: 40.2px;
+    }
+
+    @include on-tablet {
+      &--first {
+        top: -6.35px;
+        left: -45.28px;
+      }
+
+      &--second {
+        top: 90.37px;
+        left: 50.3px;
+      }
+    }
+
+    @include on-small-desctop {
+      &--first {
+        top: -5.3px;
+        left: -35.5px;
+      }
+
+      &--second {
+        top: 70.4px;
+        left: 40.2px;
+      }
+    }
+  }
+
+  &__quote-icon {
+    padding: 0 130px;
+    text-align: center;
+  }
+
+  &__text {
+    align-self: center;
+
+    box-sizing: border-box;
+    width: $stand-width;
+    min-height: 80px;
+    padding: 8px 42px 0;
+
+    font-family: 'Open Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 150%;
+    color: #6c788b;
+    text-align: center;
+
+    @include on-tablet {
+      width: 362px;
+      padding: 16px 0 0;
+    }
+
+    @include on-small-desctop {
+      width: $stand-width;
+      min-height: 96px;
+      padding: 8px 42px 0;
+    }
+  }
+
+  &__down {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    align-self: stretch;
+
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 16px 48px 32px;
+
+    @include on-tablet {
+      align-self: center;
+      width: 362px;
+      padding: 16px 0 32px;
+    }
+
+    @include on-small-desctop {
+      width: 100%;
+      padding: 32px 45px;
+    }
+  }
+
+  &__name {
+    min-height: 20px;
+
+    font-family: 'Open Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 150%;
+    color: #253757;
+    white-space: nowrap;
+  }
+
+  &__company {
+    min-height: 20px;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 100%;
+    color: #c0cdd7;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    white-space: nowrap;
+  }
+
+  &__company-2 {
+    min-height: 30px;
+  }
+}

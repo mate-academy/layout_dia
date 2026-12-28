@@ -1,0 +1,345 @@
+@use './utils/mixins' as *;
+@use './utils/vars' as *;
+
+.header {
+  position: relative;
+  min-width: 100%;
+  margin-inline: auto;
+  background: linear-gradient(
+    to bottom,
+
+    #2c2c2c calc(100% - 30px),
+    #f2f6fa calc(100% - 30px)
+  );
+
+  @include on-small-desctop {
+    border-radius: 0 0 30px;
+    background: #2c2c2c;
+  }
+
+  @include on-design {
+    max-width: 1600px;
+    border-radius: 0 0 30px;
+    background: #2c2c2c;
+  }
+
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+
+    @include on-tablet {
+      padding: 56px 41px;
+    }
+
+    @include on-small-desctop {
+      padding: 52px 54px 48px;
+    }
+
+    @include on-design {
+      padding: 52px 227px 38px;
+    }
+
+    @include on-large-screens {
+      padding: 52px 707px 48px;
+    }
+  }
+
+  &__left {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+
+    width: 44px;
+    height: 25px;
+
+    color: #fff;
+    text-decoration: none;
+  }
+
+  &__nav {
+    display: none;
+
+    @include on-small-desctop {
+      display: flex;
+      gap: 48px;
+      text-transform: uppercase;
+    }
+  }
+
+  &__link {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 150%;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 3px;
+  }
+
+  &__burger {
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+
+    background: transparent;
+
+    @include on-small-desctop {
+      display: none;
+    }
+  }
+
+  &__burger-img {
+    display: block;
+    width: 24px;
+    height: 24px;
+  }
+
+  &__hire-us {
+    min-width: 67px;
+    height: 30px;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 150%;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+  }
+  &__middle {
+    max-width: $stand-width;
+    margin: 48px 20px 64px;
+
+    @include on-tablet {
+      max-width: 558px;
+      min-height: 252px;
+      margin: 0 41px 156px;
+    }
+
+    @include on-small-desctop {
+      max-width: 490px;
+      min-height: 355px;
+      margin: 120px 0 205px 54px;
+    }
+
+    @include on-design {
+      margin: 120px 196px 205px 227px;
+    }
+
+    @include on-large-screens {
+      margin: 120px 196px 205px 707px;
+    }
+  }
+
+  &-middle__title {
+    font-family: Poppins, sans-serif;
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 120%;
+    color: #fff;
+    letter-spacing: -2px;
+
+    @include on-tablet {
+      width: 100%;
+      font-size: 64px;
+      line-height: 68px;
+      letter-spacing: -2px;
+    }
+  }
+
+  &-middle__description {
+    width: 100%;
+    margin: 32px 0 0;
+
+    font-family: 'Open Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 150%;
+    color: #fff;
+
+    @include on-tablet {
+      max-width: 362px;
+      height: 54px;
+      margin: 24px 0 0;
+    }
+
+    @include on-small-desctop {
+      margin: 32px 0 0;
+    }
+  }
+
+  &-middle__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 280px;
+    height: 50px;
+    margin: 48px 0 0;
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 100%;
+    color: #fff;
+    text-decoration: none;
+
+    background-color: #2060f6;
+
+    @include hover(background-color, #144ed4);
+
+    @include on-tablet {
+      margin: 56px 0 0;
+    }
+
+    @include on-small-desctop {
+      margin: 83px 0 0;
+    }
+  }
+
+  &__bottom--grid {
+    margin: 0 0 120px;
+
+    @include on-tablet {
+      margin: 0 0 148px;
+    }
+
+    @include on-small-desctop {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 502px;
+
+      width: 100%;
+      height: 680px;
+      margin: 0 0 148px;
+    }
+
+    @include on-design {
+      grid-template-columns: minmax(0, 1fr) 680px;
+      height: 680px;
+    }
+
+    @include on-large-screens {
+      grid-template-columns: minmax(0, 1fr) 1167px;
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: flex-end;
+
+    height: 390px;
+    border-radius: 30px;
+
+    background-image: url(../images/header-img/header-bottom-img.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    @include on-tablet {
+      background-image: url(../images/header-img/header-img-for-tablet.png);
+    }
+
+    @include on-small-desctop {
+      width: 502px;
+      height: 680px;
+      margin: 0;
+      padding: 0;
+      border-radius: 30px 0;
+
+      background-image: url(../images/header-img/header-bottom-img-for-small-desctop.png);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+    }
+
+    @include on-design {
+      position: relative;
+
+      grid-column: 2;
+      grid-row: 1;
+
+      width: 687px;
+      height: 680px;
+      margin: 0;
+
+      background-image: url(../images/header-img/header-img-for-design.png);
+    }
+
+    @include on-large-screens {
+      width: 100%;
+      background-image: url(../images/header-img/header-img-for-large-screen.png);
+    }
+  }
+
+  &__bottom-container {
+    width: 100%;
+    padding: 0 20px 24px;
+
+    @include on-tablet {
+      padding: 0 41px 32px;
+    }
+  }
+
+  &__bottom-arrows {
+    display: flex;
+    gap: 16px;
+  }
+
+  &__bottom-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+
+    color: black;
+
+    background-color: #fff;
+  }
+
+  &__bottom-title {
+    margin: 16px 0 0;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 100%;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+  }
+
+  &__bottom-description {
+    margin: 8px 0 0;
+
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 140%;
+    color: #fff;
+  }
+}
+
+.title__break {
+  display: block;
+
+  @include on-tablet {
+    display: none;
+  }
+}
