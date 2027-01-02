@@ -1,0 +1,130 @@
+.menu {
+  @include content-padding;
+
+  pointer-events: none;
+
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  right: 0;
+  left: 0;
+  transform: translateX(-100%);
+
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+  height: 100vh;
+  padding-top: 20px;
+  padding-bottom: 40px;
+
+  color: $c-white;
+
+  opacity: 0;
+  background-color: $c-dark;
+
+  transition:
+    transform $transition-duration,
+    opacity $transition-duration;
+
+  &:target {
+    pointer-events: all;
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 48px;
+  }
+
+  &__logo-link {
+    display: flex;
+  }
+
+  &__logo {
+    height: 28px;
+  }
+
+  &__close {
+    position: relative;
+    display: block;
+    width: 24px;
+    height: 24px;
+
+    &::before,
+    &::after {
+      content: '';
+
+      position: absolute;
+      top: 50%;
+      left: 0;
+
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+
+      background-color: $c-white;
+
+      transition: background-color $transition-duration;
+    }
+
+    &::before {
+      transform: rotate(45deg);
+    }
+
+    &::after {
+      transform: rotate(-45deg);
+    }
+
+    &:hover::before,
+    &:hover::after {
+      background-color: $c-blue;
+    }
+  }
+
+  &__nav {
+    margin-bottom: 48px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  &__link {
+    font-family: $font-title;
+    font-size: 22px;
+    font-weight: 600;
+    color: $c-white;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+    @include hover(color, $c-blue);
+  }
+
+  &__hire-link {
+    width: fit-content;
+    padding-bottom: 8px;
+    border-bottom: 2px solid $c-blue;
+
+    font-family: $font-title;
+    font-size: 13px;
+    font-weight: 700;
+    color: $c-white;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+
+    @include hover(color, $c-blue);
+  }
+}

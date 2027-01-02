@@ -28,6 +28,12 @@
     }
   }
 
+  &__brand {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+
   &__logo-link {
     display: flex;
 
@@ -36,6 +42,46 @@
 
   &__logo {
     height: 28px;
+  }
+
+  &__menu-opener {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 12px;
+
+    &::before,
+    &::after {
+      content: '';
+
+      position: absolute;
+      left: 0;
+
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+
+      background-color: $c-white;
+
+      transition: background-color $transition-duration;
+    }
+
+    &::before {
+      top: 0;
+    }
+
+    &::after {
+      bottom: 0;
+    }
+
+    &:hover::before,
+    &:hover::after {
+      background-color: $c-blue;
+    }
+
+    @include on-small-desktop {
+      display: none;
+    }
   }
 
   &__nav {
@@ -149,16 +195,11 @@
   }
 
   &__slider {
-    @include on-tablet {
+    @include on-small-desktop {
       position: absolute;
       right: 0;
       bottom: 0;
 
-      width: 48%;
-      height: 600px;
-    }
-
-    @include on-small-desktop {
       width: 44%;
       height: 680px;
     }
