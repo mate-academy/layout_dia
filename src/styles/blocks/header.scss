@@ -1,0 +1,211 @@
+.header {
+  position: relative;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+  min-height: 800px;
+  border-radius: 0 0 30px 30px;
+
+  color: $c-white;
+
+  background-color: $c-dark;
+
+  &__top {
+    @include content-padding;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-sizing: border-box;
+    width: 100%;
+    padding-top: 20px;
+    padding-bottom: 20px;
+
+    @include on-small-desktop {
+      padding-top: 48px;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+
+  &__logo-link {
+    display: flex;
+
+    @include hover(transform, scale(1.05));
+  }
+
+  &__logo {
+    height: 28px;
+  }
+
+  &__menu-opener {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 12px;
+
+    &::before,
+    &::after {
+      content: '';
+
+      position: absolute;
+      left: 0;
+
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+
+      background-color: $c-white;
+
+      transition: background-color $transition-duration;
+    }
+
+    &::before {
+      top: 0;
+    }
+
+    &::after {
+      bottom: 0;
+    }
+
+    &:hover::before,
+    &:hover::after {
+      background-color: $c-blue;
+    }
+
+    @include on-small-desktop {
+      display: none;
+    }
+  }
+
+  &__nav {
+    display: none;
+
+    @include on-small-desktop {
+      display: block;
+    }
+  }
+
+  &__nav-list {
+    display: flex;
+    gap: 32px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    @include on-desktop {
+      gap: 48px;
+    }
+  }
+
+  &__nav-link {
+    font-family: $font-title;
+    font-size: 13px;
+    font-weight: 700;
+    color: $c-white;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    white-space: nowrap;
+
+    @include hover(color, $c-blue);
+  }
+
+  &__hire-link {
+    position: relative;
+
+    padding-bottom: 8px;
+    border-bottom: 2px solid $c-blue;
+
+    font-family: $font-title;
+    font-size: 13px;
+    font-weight: 700;
+    color: $c-white;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    white-space: nowrap;
+
+    @include hover(color, $c-blue);
+  }
+
+  &__content {
+    @include content-padding;
+
+    box-sizing: border-box;
+    padding-top: 48px;
+    padding-bottom: 48px;
+
+    @include on-small-desktop {
+      padding-top: 120px;
+    }
+  }
+
+  &__info {
+    max-width: 362px;
+  }
+
+  &__title {
+    margin: 0 0 32px;
+
+    font-family: $font-title;
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -2px;
+
+    @include on-tablet {
+      font-size: 64px;
+    }
+  }
+
+  &__description {
+    margin: 0 0 72px;
+    font-family: $font-main;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 264px;
+    height: 50px;
+    border-radius: 64px;
+
+    font-family: $font-title;
+    font-size: 15px;
+    font-weight: 600;
+    color: $c-white;
+    text-decoration: none;
+
+    background-color: $c-blue;
+
+    @include hover(background-color, $c-blue-hover);
+  }
+
+  &__slider {
+    @include on-small-desktop {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+
+      width: 44%;
+      height: 680px;
+    }
+
+    @include on-desktop {
+      width: 43%;
+    }
+  }
+}
